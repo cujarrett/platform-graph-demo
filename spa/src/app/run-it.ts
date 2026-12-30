@@ -39,7 +39,7 @@ interface Answer {
               href="https://blog.mattjarrett.dev/platform/"
               target="_blank"
               rel="noopener"
-              >my bookshelf Kubernetes cluster</a
+              >my homelab Kubernetes cluster</a
             >.
             <a
               href="https://github.com/cujarrett/homelab/blob/main/docs/nothing-novel.md"
