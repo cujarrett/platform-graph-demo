@@ -73,20 +73,34 @@ export function compactJson(v: unknown, indent = ''): string {
   return `${open}\n${lines.map((l) => inner + l).join(',\n')}\n${indent}${close}`
 }
 
+const span = (cls: string, text: string): string =>
+  text ? `<span class="${cls}">${text}</span>` : ''
+
 /**
- * Colours one line of GraphQL SDL or YAML with the same token classes as JSON.
+ * Colours one line of GraphQL SDL or YAML.
  * The line is escaped first, so it can never become markup.
  */
 export function highlightCode(line: string): string {
-  return escapeHtml(line).replace(
-    /("(?:\\.|[^"\\])*")|(@\w+)|\b(type|extend|schema)\b|([\w-]+)(?=:)|\b([A-Z]\w*)\b/g,
-    (match, str, dir, kw, key, typ) => {
-      if (str !== undefined) return `<span class="j-str">${match}</span>`
-      if (dir !== undefined || kw !== undefined)
-        return `<span class="j-lit">${match}</span>`
-      if (key !== undefined) return `<span class="j-key">${match}</span>`
-      if (typ !== undefined) return `<span class="j-num">${match}</span>`
-      return match
-    },
+  const text = escapeHtml(line)
+  // Only the schema has a type block, or a type marked as required.
+  if (/^(type |})|!$/.test(text)) {
+    return text.replace(
+      /("[^"]*")|(@\w+)|\b(type)\b|(\w+)(?=:)|\b([A-Z]\w*)/g,
+      (match, str, directive, keyword, field) => {
+        if (str || field) return span('j-str', match)
+        if (directive) return span('j-key', match)
+        return span(keyword ? 'j-kw' : 'j-type', match)
+      },
+    )
+  }
+  const [, indent, dash = '', key, colon, value] =
+    /^(\s*)(- )?([\w-]+)(:)(.*)$/.exec(text) ?? []
+  if (!key) return span('j-str', text)
+  return (
+    indent +
+    span('j-kw', dash) +
+    span('j-key', key) +
+    span('j-kw', colon) +
+    span('j-str', value)
   )
 }

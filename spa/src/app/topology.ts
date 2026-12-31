@@ -161,12 +161,24 @@ const KIND_FILL: Record<string, string> = {
   styles: [
     `
       :host {
-        --topo-declared: #f59e0b;
-        --topo-declared-soft: #2c2110;
-        --topo-built: #03a9f4;
-        --topo-built-soft: #0c2635;
-        --topo-registry: #a5b4fc;
-        --topo-registry-soft: #23253f;
+        --topo-declared: #8fff00;
+        --topo-declared-soft: color-mix(
+          in srgb,
+          var(--topo-declared) 30%,
+          var(--color-bg)
+        );
+        --topo-built: #19e0e6;
+        --topo-built-soft: color-mix(
+          in srgb,
+          var(--topo-built) 30%,
+          var(--color-bg)
+        );
+        --topo-registry: #ff2ec4;
+        --topo-registry-soft: color-mix(
+          in srgb,
+          var(--topo-registry) 30%,
+          var(--color-bg)
+        );
         display: flex;
         flex: 1;
         min-height: 0;

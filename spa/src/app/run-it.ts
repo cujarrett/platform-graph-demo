@@ -67,11 +67,11 @@ interface Answer {
               }}</span>
             </li>
             <li [class.lit]="lit() >= 2">
-              <span class="hop">demo backend</span>
+              <span class="hop type-app">demo backend</span>
               <span class="facts">sends one fixed query, nothing else</span>
             </li>
             <li [class.lit]="lit() >= 3">
-              <span class="hop router">Apollo router</span>
+              <span class="hop type-app">Apollo router</span>
               <span class="facts">
                 <a
                   href="https://github.com/cujarrett/homelab-workspaces/blob/main/graph-prod/storefront.yaml"
@@ -85,7 +85,7 @@ interface Answer {
             @for (s of subgraphNames(); track s) {
               <li [class.lit]="lit() >= 4 && answered(s)" class="sub">
                 <a
-                  class="hop {{ s }}"
+                  class="hop type-app"
                   [href]="'https://github.com/cujarrett/storefront-' + s"
                   target="_blank"
                   rel="noopener"
@@ -143,9 +143,10 @@ interface Answer {
               <h4>
                 response
                 @if (answer(); as a) {
-                  <span class="status" [class.bad]="a.status !== 200"
-                    >HTTP {{ a.status }} · {{ a.ranAt.slice(11, 19) }} UTC</span
+                  <span class="status result" [class.bad]="failed(a)"
+                    >{{ failed(a) ? '✕' : '✓' }} HTTP {{ a.status }}</span
                   >
+                  <span class="status">{{ a.ranAt.slice(11, 19) }} UTC</span>
                   @if (a.cached) {
                     <span class="status bad">rate limited, last answer</span>
                   }
@@ -224,6 +225,11 @@ export class RunIt {
 
   answered(name: string): boolean {
     return !!this.answer()?.plan?.subgraphs.includes(name)
+  }
+
+  /** GraphQL reports errors in the body, so a 200 can still be a failure. */
+  failed(a: Answer): boolean {
+    return a.status !== 200 || !!a.errors
   }
 
   short(image: string | null): string {

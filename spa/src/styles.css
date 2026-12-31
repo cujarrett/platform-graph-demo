@@ -1,27 +1,39 @@
 /* Design tokens, shared with Launchpad. */
 :root {
-  --color-bg: #0f1117;
-  --color-surface: #1a1d27;
-  --color-surface-alt: #22263a;
-  --color-border: #2e3347;
-  --color-text: #e2e8f0;
-  --color-text-muted: #8492a6;
-  --color-accent: #6366f1;
-  --color-accent-hover: #4f46e5;
-  --color-accent-text: #a5b4fc;
-  --color-success: #22c55e;
+  --color-bg: #262c36;
+  --color-surface: #2f3744;
+  --color-surface-alt: #3a4453;
+  /* Behind code, and darker than the page. */
+  --color-code: #1c212a;
+  --color-border: #465163;
+  --color-text: #ffffff;
+  --color-text-muted: #aeb7c6;
+  --color-accent: #4a82ff;
+  --color-accent-hover: #6b99ff;
+  --color-on-accent: #161a21;
+  --mark-bracket: #6366f1;
+  --color-accent-text: #8fb2ff;
+  /* White, because green is the colour of an app here. */
+  --color-success: #ffffff;
   --color-warning: #f59e0b;
   --color-error: #ef4444;
 
-  /* One colour per subgraph, wherever it appears. */
-  --sub-records: #03a9f4;
-  --sub-reviews: #ff6d00;
+  /* Which subgraph owns a field, in the query and in its answer.
+     These are owners rather than types, so neither is a type colour. */
+  --sub-records: #ff9d0a;
+  --sub-reviews: #8fb2ff;
 
   --radius-sm: 6px;
   --radius-md: 10px;
 
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* The colour of an app, the same as Launchpad. */
+.type-app {
+  --tile: #8fff00;
+  --tile-text: #161a21;
 }
 
 *,
@@ -110,8 +122,9 @@ a {
   scroll-margin-top: 1rem;
 }
 .how h2 {
-  font-size: 1.4rem;
-  font-weight: 600;
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 .how-lede {
   color: var(--color-text-muted);
@@ -144,8 +157,8 @@ app-topology {
   font-size: 1rem;
   line-height: 1.5;
   padding: 0.7rem 0.9rem;
-  border-left: 3px solid var(--color-success);
-  background: color-mix(in srgb, var(--color-success) 8%, transparent);
+  font-weight: 700;
+  background: var(--color-surface-alt);
   border-radius: var(--radius-sm);
 }
 
@@ -167,7 +180,7 @@ app-topology {
   /* Sized by the left column, so a long answer scrolls inside instead of growing the row. */
   contain: size;
   min-height: 22rem;
-  background: var(--color-surface);
+  background: var(--color-code);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -222,16 +235,11 @@ app-topology {
   border: 1px solid var(--color-border);
   background: var(--color-surface);
 }
-.hop.router {
-  border-color: var(--color-accent);
-}
-.hop.records {
-  border-color: var(--sub-records);
-  color: var(--sub-records);
-}
-.hop.reviews {
-  border-color: var(--sub-reviews);
-  color: var(--sub-reviews);
+.hop.type-app {
+  border-color: var(--tile);
+  background: var(--tile);
+  color: var(--tile-text);
+  font-weight: 700;
 }
 .where {
   font-size: 0.66rem;
@@ -304,18 +312,24 @@ app-topology {
   overflow-x: auto;
   white-space: pre;
 }
-/* Muted rather than neon, so the two subgraph colours stay the loudest thing on the card. */
+/* YAML, GraphQL and JSON in the colours of my VS Code theme, Between Stars. */
 .j-key {
-  color: #e58fbe;
+  color: #8be9fd;
 }
 .j-str {
-  color: #6fcf97;
+  color: #27ffd4;
 }
 .j-num {
-  color: #a5b4fc;
+  color: #f2ff7a;
 }
 .j-lit {
-  color: #f59e0b;
+  color: #f2ff7a;
+}
+.j-kw {
+  color: #ff79c6;
+}
+.j-type {
+  color: #ac75ff;
 }
 .run-out.bad {
   border-color: color-mix(in srgb, var(--color-error) 50%, var(--color-border));
@@ -326,7 +340,7 @@ app-topology {
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
-  color: #fff;
+  color: var(--color-on-accent);
   background: var(--color-accent);
   border: 0;
   border-radius: var(--radius-sm);
@@ -515,7 +529,10 @@ app-topology {
   gap: 2.5rem;
 }
 .live-h {
-  font-size: 2rem;
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
 }
 .send .run-btn {
   font-size: 1.05rem;
@@ -595,7 +612,6 @@ app-topology {
   margin: 0;
   max-width: none;
   border-radius: 0;
-  border-left-width: 3px;
   font-size: 1rem;
 }
 .response .response-body {
@@ -608,14 +624,25 @@ app-topology {
   font-weight: 400;
   font-family: var(--font-mono);
 }
-.response h4 .status.bad {
+/* The result chip, the same as on the Connections demo. */
+.response h4 .result {
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  background: var(--color-success);
+  color: var(--color-on-accent);
+  font-weight: 700;
+}
+.response h4 .result.bad {
+  background: var(--color-error);
+}
+.response h4 .status.bad:not(.result) {
   color: var(--color-error);
 }
 a.hop {
   text-decoration: none;
 }
 a.hop:hover {
-  background: color-mix(in srgb, currentColor 12%, var(--color-surface));
+  text-decoration: underline;
 }
 /* Code panel lines are injected HTML, so their styles live here, not in the component. */
 .code-line {
